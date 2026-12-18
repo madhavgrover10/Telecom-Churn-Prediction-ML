@@ -36,7 +36,8 @@ The project followed an end-to-end data science workflow:
    - Final model achieved **0.844 ROC-AUC** and **79% test accuracy**
 
 5. **Model Interpretability**
-   - Used **SHAP** to understand the features contributing to model predictions
+   - Used **permutation importance** to see which features matter most across all customers
+   - Used **LIME** to explain why the model flagged an individual customer
    - Translated model outputs into business-relevant insights
 
 ---
@@ -51,11 +52,12 @@ The project followed an end-to-end data science workflow:
 
 ### 🔍 Key Churn Drivers
 
-SHAP analysis identified several important factors associated with churn:
+Permutation importance identified the factors that mattered most to the model:
 
-- **Contract type**
 - **Fibre optic internet service**
-- **Monthly charges**
+- **Tenure** (how long the customer has been with the company)
+- **Tech support and online security add-ons**
+- **Contract type** (one-year and two-year contracts)
 
 These findings help highlight customer characteristics associated with higher churn risk and can inform further investigation into retention strategies.
 
@@ -71,9 +73,9 @@ These findings help highlight customer characteristics associated with higher ch
 
 ![Confusion Matrix](images/churn-prediction-GB-Confusion-Matrix.png)
 
-### SHAP Feature Importance
+### LIME Explanation for One Customer
 
-![SHAP Summary](images/LIME-Tabular-Explainer.png)
+![LIME Explanation](images/LIME-Tabular-Explainer.png)
 
 ### Top Feature Importance
 
@@ -102,6 +104,6 @@ Hyperparameter Tuning
        ↓
 Model Evaluation
        ↓
-SHAP Interpretability
+LIME & Permutation Importance
        ↓
 Business Insights
